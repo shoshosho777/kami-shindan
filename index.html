@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>神様診断 | あなたにぴったりの神様は？</title>
+  <meta name="description" content="10個の質問に答えるだけで、あなたにぴったりの神様がわかる無料診断。" />
+  <meta property="og:title" content="神様診断 | あなたにぴったりの神様は？" />
+  <meta property="og:description" content="10個の質問に答えるだけで、あなたにぴったりの神様がわかる無料診断。" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- トップ画面（編を選ぶ） -->
+    <section id="screen-top" class="screen active">
+      <div class="hero">
+        <div class="torii" aria-hidden="true">⛩</div>
+        <h1>神様診断</h1>
+        <p class="lead">いくつかの質問に答えると、<br />あなたにぴったりの神様がわかります。</p>
+      </div>
+      <div id="edition-list" class="edition-list"></div>
+    </section>
+
+    <!-- 質問画面 -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-header">
+        <button id="back-button" class="link-button" type="button">← 戻る</button>
+        <span id="progress-text" class="progress-text"></span>
+      </div>
+      <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
+      <h2 id="question-text" class="question"></h2>
+      <div id="choices" class="choices"></div>
+    </section>
+
+    <!-- 診断中の演出 -->
+    <section id="screen-loading" class="screen">
+      <div class="loading">
+        <div class="loading-circle" aria-hidden="true"><span>⛩</span></div>
+        <p class="loading-text">神様のお告げを受けています…</p>
+      </div>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="screen-result" class="screen">
+      <p class="result-label">あなたにぴったりの神様は…</p>
+      <div class="result-card">
+        <!-- 仮のイラスト。本番の画像ができたら差し替えます -->
+        <div id="result-emblem" class="emblem"></div>
+        <p id="result-title" class="result-title"></p>
+        <h2 id="result-name" class="result-name"></h2>
+        <p id="result-reading" class="result-reading"></p>
+        <p id="result-description" class="result-description"></p>
+
+        <h3 class="section-title">あなたの性格バランス</h3>
+        <div id="result-traits" class="traits"></div>
+
+        <h3 class="section-title">同じ神様だった人</h3>
+        <p id="result-stats" class="stats"></p>
+        <p id="result-stats-note" class="note"></p>
+
+        <h3 class="section-title">相性の良い神様</h3>
+        <div id="result-match" class="match"></div>
+      </div>
+
+      <div class="share">
+        <p class="share-label">結果をシェアする</p>
+        <div class="share-buttons">
+          <a id="share-x" class="share-button share-x" target="_blank" rel="noopener">𝕏 でシェア</a>
+          <a id="share-line" class="share-button share-line" target="_blank" rel="noopener">LINE で送る</a>
+        </div>
+      </div>
+
+      <!-- 将来ここに広告を入れる予定の場所 -->
+      <div class="ad-slot" aria-hidden="true"></div>
+
+      <div class="result-actions">
+        <button id="retry-button" class="primary-button" type="button">もう一度診断する</button>
+        <button id="top-button" class="link-button" type="button">トップに戻る</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>※ 診断結果はエンターテインメントです。神様の説明は神話や伝承をもとにした紹介です。</p>
+  </footer>
+
+  <script src="js/editions/japan.js"></script>
+  <script src="js/editions/index.js"></script>
+  <script src="js/diagnose.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
